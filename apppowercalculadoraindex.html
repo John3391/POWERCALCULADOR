@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Powerlifting Reshel</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuração do Tailwind para usar a fonte Inter
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Estilo para a barra de rolagem (opcional, mas melhora a aparência) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="flex justify-center items-center min-h-screen p-4 sm:p-6 lg:p-8">
+        <div class="w-full max-w-6xl mx-auto">
+            
+            <header class="text-center mb-8">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-2">
+                    Calculadora Powerlifting
+                </h1>
+                <p class="text-lg sm:text-xl text-blue-300">
+                    Cálculo de Total & Coeficiente Reshel
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Coluna 1: Formulário de Cadastro -->
+                <div class="lg:col-span-1 bg-gray-800 p-6 rounded-lg shadow-2xl">
+                    <h2 class="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-3">
+                        Adicionar Atleta
+                    </h2>
+                    <form id="form-atleta" class="space-y-4">
+                        <!-- Nome -->
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-300 mb-1">Nome do Atleta</label>
+                            <input type="text" id="nome" placeholder="Ex: João da Silva" class="w-full p-2.5 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- Sexo -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Sexo</label>
+                            <div class="flex gap-4 p-2.5 rounded-md bg-gray-700 border border-gray-600">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sexo" value="M" checked class="form-radio text-blue-500 bg-gray-800 focus:ring-blue-500">
+                                    <span>Masculino</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sexo" value="F" class="form-radio text-pink-500 bg-gray-800 focus:ring-pink-500">
+                                    <span>Feminino</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Peso Corporal -->
+                        <div>
+                            <label for="pesoCorporal" class="block text-sm font-medium text-gray-300 mb-1">Peso Corporal (kg)</label>
+                            <input type="number" id="pesoCorporal" min="0.1" step="any" placeholder="Ex: 83.5" class="w-full p-2.5 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        
+                        <!-- Lifts -->
+                        <div class="pt-4 border-t border-gray-700 space-y-4">
+                            <div>
+                                <label for="agachamento" class="block text-sm font-medium text-gray-300 mb-1">Agachamento (kg)</label>
+                                <input type="number" id="agachamento" min="0" step="any" placeholder="Ex: 200" class="w-full p-2.5 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="supino" class="block text-sm font-medium text-gray-300 mb-1">Supino (kg)</label>
+                                <input type="number" id="supino" min="0" step="any" placeholder="Ex: 150" class="w-full p-2.5 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="levantamentoTerra" class="block text-sm font-medium text-gray-300 mb-1">Levantamento Terra (kg)</label>
+                                <input type="number" id="levantamentoTerra" min="0" step="any" placeholder="Ex: 250" class="w-full p-2.5 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                        </div>
+
+                        <!-- Mensagem de Erro -->
+                        <div id="form-error" class="hidden text-sm text-red-400 bg-red-900/50 p-3 rounded-md border border-red-700"></div>
+
+                        <!-- Botão Submit -->
+                        <button type="submit" id="submit-button" class="w-full p-3 rounded-md font-bold text-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-800 transition-all duration-300 ease-in-out shadow-lg disabled:bg-gray-500 disabled:cursor-not-allowed">
+                            Salvar Atleta
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Coluna 2: Lista de Atletas -->
+                <div class="lg:col-span-2 bg-gray-800 p-6 rounded-lg shadow-2xl">
+                    <h2 class="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-3">
+                        Ranking de Atletas
+                    </h2>
+                    <div id="lista-container" class="space-y-4 max-h-[80vh] overflow-y-auto pr-2">
+                        <!-- Estado de Carregamento -->
+                        <p id="loading-lista" class="text-gray-400 text-center py-10">Carregando atletas...</p>
+                        
+                        <!-- Estado Vazio -->
+                        <p id="empty-lista" class_hidden="text-gray-400 text-center py-10 hidden">Nenhum atleta cadastrado ainda.</p>
+                        
+                        <!-- Lista de Atletas será inserida aqui -->
+                        <div id="lista-atletas" class="space-y-4"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            onSnapshot,
+            setLogLevel 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // --- Configuração do Firebase ---
+        // Essas variáveis (__firebase_config, __app_id, __initial_auth_token)
+        // são injetadas pelo ambiente de execução.
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // --- Coeficientes da Fórmula de Wilks (Usada para o "Reshel") ---
+        const MALE_COEFFS = {
+            a: -216.0475144, b: 16.2606339, c: -0.002388645,
+            d: -0.00113732, e: 7.01863E-06, f: -1.291E-08,
+        };
+        const FEMALE_COEFFS = {
+            a: 594.31747775582, b: -27.23842536447, c: 0.82112226871,
+            d: -0.00930733913, e: 4.731582E-05, f: -9.054E-08,
+        };
+
+        /**
+         * Calcula o coeficiente Reshel (baseado na fórmula de Wilks)
+         */
+        const calculateReshel = (totalKg, bodyWeightKg, gender) => {
+            if (totalKg <= 0 || bodyWeightKg <= 0) return 0;
+            const coeffs = gender === 'M' ? MALE_COEFFS : FEMALE_COEFFS;
+            const bw = bodyWeightKg;
+            const denominator = coeffs.a + (coeffs.b * bw) + (coeffs.c * Math.pow(bw, 2)) + 
+                                (coeffs.d * Math.pow(bw, 3)) + (coeffs.e * Math.pow(bw, 4)) + 
+                                (coeffs.f * Math.pow(bw, 5));
+            if (denominator === 0) return 0;
+            const coefficient = 500 / denominator;
+            return totalKg * coefficient;
+        };
+        
+        /**
+         * Gera o HTML para um card de atleta
+         */
+        const createAthleteCardHTML = (atleta, rank) => {
+            const rankColorClasses = 
+                rank === 1 ? 'bg-yellow-500 text-gray-900' :
+                rank === 2 ? 'bg-gray-400 text-gray-900' :
+                rank === 3 ? 'bg-yellow-700 text-white' :
+                'bg-gray-600 text-white';
+            
+            return `
+            <div class="bg-gray-700 rounded-lg p-4 shadow-md border border-gray-600 transition-transform transform hover:scale-[1.01] hover:border-blue-500">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 sm:gap-4">
+                    <!-- Rank e Nome -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-3">
+                            <span class="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-lg ${rankColorClasses}">
+                                ${rank}
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="text-lg sm:text-xl font-bold text-white truncate" title="${atleta.nome}">
+                                    ${atleta.nome}
+                                </h3>
+                                <p class="text-sm text-gray-400">
+                                    ${atleta.pesoCorporal.toFixed(1)} kg (${atleta.sexo})
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pontuação -->
+                    <div class="flex-shrink-0 text-left sm:text-right pl-11 sm:pl-0 mt-2 sm:mt-0">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-blue-300">
+                            ${atleta.coeficienteReshel.toFixed(2)}
+                            <span class="text-lg font-normal ml-1">pts</span>
+                        </div>
+                        <div class="text-sm text-gray-300">
+                            Total: <span class="font-bold">${atleta.total} kg</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Detalhes dos Lifts -->
+                <div class="mt-4 pt-4 border-t border-gray-600 grid grid-cols-3 gap-2 text-center">
+                    <div>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase">Agach.</p>
+                        <p class="text-base sm:text-lg font-bold text-white">${atleta.agachamento} <span class="text-xs">kg</span></p>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase">Supino</p>
+                        <p class="text-base sm:text-lg font-bold text-white">${atleta.supino} <span class="text-xs">kg</span></p>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase">Terra</p>
+                        <p class="text-base sm:text-lg font-bold text-white">${atleta.levantamentoTerra} <span class="text-xs">kg</span></p>
+                    </div>
+                </div>
+            </div>
+            `;
+        };
+        
+        /**
+         * Exibe ou oculta a mensagem de erro do formulário
+         */
+        const setFormError = (message) => {
+            const errorDiv = document.getElementById('form-error');
+            if (message) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            } else {
+                errorDiv.classList.add('hidden');
+            }
+        };
+
+        // --- Lógica Principal do Aplicativo ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referências do DOM
+            const form = document.getElementById('form-atleta');
+            const submitButton = document.getElementById('submit-button');
+            const listaAtletasDiv = document.getElementById('lista-atletas');
+            const loadingDiv = document.getElementById('loading-lista');
+            const emptyDiv = document.getElementById('empty-lista');
+            
+            // Inputs do formulário
+            const inputNome = document.getElementById('nome');
+            const inputPeso = document.getElementById('pesoCorporal');
+            const inputAgachamento = document.getElementById('agachamento');
+            const inputSupino = document.getElementById('supino');
+            const inputTerra = document.getElementById('levantamentoTerra');
+
+            let db, auth;
+            const athletesColPath = `/artifacts/${appId}/public/data/athletes`;
+
+            try {
+                // 1. Inicializar Firebase
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('Debug');
+
+                // 2. Autenticação
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        // Usuário autenticado, iniciar listener do Firestore
+                        setupFirestoreListener();
+                    } else {
+                        // Tentar login anônimo ou com token
+                        try {
+                            const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+                            if (token) {
+                                await signInWithCustomToken(auth, token);
+                            } else {
+                                await signInAnonymously(auth);
+                            }
+                        } catch (authError) {
+                            console.error("Erro na autenticação:", authError);
+                            setFormError("Erro ao conectar. Tente recarregar a página.");
+                            loadingDiv.textContent = "Erro de autenticação.";
+                        }
+                    }
+                });
+
+                // 3. Listener do Firestore (em tempo real)
+                function setupFirestoreListener() {
+                    const athletesCollection = collection(db, athletesColPath);
+                    
+                    onSnapshot(athletesCollection, (snapshot) => {
+                        const athletesList = snapshot.docs.map(doc => ({
+                            id: doc.id,
+                            ...doc.data()
+                        }));
+
+                        // Ordena a lista pelo coeficiente (maior para menor)
+                        athletesList.sort((a, b) => b.coeficienteReshel - a.coeficienteReshel);
+
+                        // Renderiza a lista
+                        listaAtletasDiv.innerHTML = ''; // Limpa a lista antiga
+                        if (athletesList.length === 0) {
+                            emptyDiv.classList.remove('hidden');
+                        } else {
+                            emptyDiv.classList.add('hidden');
+                            athletesList.forEach((atleta, index) => {
+                                const cardHTML = createAthleteCardHTML(atleta, index + 1);
+                                listaAtletasDiv.innerHTML += cardHTML;
+                            });
+                        }
+                        loadingDiv.classList.add('hidden');
+                        
+                    }, (error) => {
+                        console.error("Erro ao buscar atletas:", error);
+                        setFormError("Erro ao carregar a lista de atletas.");
+                        loadingDiv.textContent = "Erro ao carregar dados.";
+                    });
+                }
+
+                // 4. Listener do Formulário (Submit)
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    setFormError('');
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Salvando...';
+
+                    // Coletar dados
+                    const nome = inputNome.value;
+                    const sexo = document.querySelector('input[name="sexo"]:checked').value;
+                    const pesoCorporal = inputPeso.value;
+                    const agachamento = inputAgachamento.value;
+                    const supino = inputSupino.value;
+                    const levantamentoTerra = inputTerra.value;
+
+                    // Validação
+                    if (!nome || !pesoCorporal || !agachamento || !supino || !levantamentoTerra) {
+                        setFormError('Todos os campos são obrigatórios.');
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Salvar Atleta';
+                        return;
+                    }
+
+                    try {
+                        const bwNum = parseFloat(pesoCorporal);
+                        const sqNum = parseFloat(agachamento);
+                        const bpNum = parseFloat(supino);
+                        const dlNum = parseFloat(levantamentoTerra);
+
+                        if (isNaN(bwNum) || isNaN(sqNum) || isNaN(bpNum) || isNaN(dlNum)) {
+                            throw new Error("Valores inválidos. Use apenas números para pesos.");
+                        }
+                        if (bwNum <= 0) {
+                            throw new Error("Peso corporal deve ser maior que zero.");
+                        }
+                        if (sqNum < 0 || bpNum < 0 || dlNum < 0) {
+                            throw new Error("Os levantamentos (agachamento, supino, terra) não podem ser negativos.");
+                        }
+
+                        const totalCalc = sqNum + bpNum + dlNum;
+                        const coefCalc = calculateReshel(totalCalc, bwNum, sexo);
+
+                        const newAthlete = {
+                            nome,
+                            sexo,
+                            pesoCorporal: bwNum,
+                            agachamento: sqNum,
+                            supino: bpNum,
+                            levantamentoTerra: dlNum,
+                            total: totalCalc,
+                            coeficienteReshel: coefCalc,
+                            criadoEm: new Date().toISOString()
+                        };
+
+                        // Adicionar ao Firestore
+                        const athletesCollection = collection(db, athletesColPath);
+                        await addDoc(athletesCollection, newAthlete);
+
+                        // Limpar formulário
+                        form.reset();
+                        
+                    } catch (error) {
+                        console.error("Erro ao salvar atleta:", error);
+                        setFormError(error.message || 'Falha ao salvar. Tente novamente.');
+                    } finally {
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Salvar Atleta';
+                    }
+                });
+
+            } catch (e) {
+                console.error("Erro ao inicializar Firebase:", e);
+                setFormError("Falha ao carregar o aplicativo.");
+                loadingDiv.textContent = "Erro crítico.";
+            }
+        });
+
+    </script>
+</body>
+</html>
